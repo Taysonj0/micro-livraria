@@ -21,16 +21,15 @@ server.addService(inventoryProto.InventoryService.service, {
         });
     },
     searchProductByName: ({ request }, callback) => {
-        console.log(request);
         const productByName = products.filter(
             function (product) {
                 const cond = (product.name.toUpperCase() === request.name.toUpperCase());
-                console.log(cond);
                 return cond;
             }
         )
         callback(null, {
             products: productByName,
+            studentName: "Tayson",
         });
     }
 
